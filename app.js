@@ -6,7 +6,7 @@ import {care60} from './care60.js'
 import {study50} from './study50.js'
 import {glossary,unpack,formatWords,validKo} from './vocabulary.js'
 import {fsrs,createEmptyCard} from './fsrs.js'
-const lessons=(await (await fetch('lessons.txt')).text()).trim().split('\n').map(x=>x.split('|'))
+const lessons=(await window.courseData('lessons.txt')).trim().split('\n').map(x=>x.split('|'))
 const paths=[
 'M3 11 10.6 4a2 2 0 0 1 2.8 0L21 11v8a2 2 0 0 1-2 2h-4v-6H9v6H5a2 2 0 0 1-2-2Z',
 'M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21',
@@ -704,7 +704,7 @@ function trap(l){
 function reason(j,v,a){return j===2?'听辨':j===1?(/^(를|에|에서|로)$/.test(a)?'助词':'语法'):j===5?(v.replace(/[이가을를은는]/g,'')===a.replace(/[이가을를은는]/g,'')?'助词':'拼写或表达'):['词义','语法','听辨','语境','阅读','拼写','词源','句法'][j]}
 const shell=(title,body,back='go(5)')=>show(`<div class="narrow"><div class="row heading">${btn('‹ 返回',back,'white')}<h2>${title}</h2></div><section class="panel">${body}</section></div>`)
 function shortcuts(){return `<div class="row"><h3>学习工具</h3>${btn('全部 '+ic(6),'go(5)','link')}</div><div class="short">${[['语料库',1,'collection()'],['听力',10,'listen()'],['TOPIK',12,'exam()'],['老师',14,'coach()']].map(([s,i,f],k)=>btn('<span class="icon glow'+k+'">'+ic(i)+'</span>'+s,f)).join('')}</div>`}
-const inflections=await (await fetch('grammar.json')).json()
+const inflections=await window.courseData('grammar.json')
 const quick=(title,items)=>'<section class="panel"><h3>'+title+'</h3>'+items.map(([i,t,s,f])=>tile(i,t,s,f)).join('')+'</section>'
 function hub(){
  tab=5
@@ -1390,6 +1390,8 @@ async function repairCache(){
  let c=(await caches.keys()).find(k=>k.startsWith('wish-625-glass-'))
  if(!c)throw Error('首次安装未完成，请联网重开')
  let a=await caches.open(c),urls=['./','./eleven.js','./eleven.css','./refine.css','./album110.js','./layout103.css','./book102.js','./book102.css','./flow100.js','./style100.css','./orbit90.js','./style90.css','./levels80.js','./wish80.js','./style80.css','./studio70.js','./audit70.js','./style70.css','./bridge70.js','./sizes60.js','./shadow60.js','./wish60.js','./care60.js','./style60.css','./checks60.json','./slots51.js','./dictation51.js','./study50.js','./corpus50.js','./style50.css','./film49.js','./lengths49.js','./listen48.js','./tracks48.js','./archive47.js','./catalog47.js','./live46.js','./device45.js','./listen45.js','./depth45.js','./progress45.js','./style45.css','./training40.js','./bank40.js','./scenes40.js','./exam40.css',...media40,'./voice37.js','./lines37.js','./journey39.js','./moods39.js',...lines39.flatMap((_,j)=>Array.from({length:6},(_,i)=>'./doll39/'+i+'-'+j+'.mp3')),...files37,'./club35.js','./club35.css','./talk35.js','./practice36.js','./friends.js','./friends.css','./dolls.jpg','./mart.js','./mart.css','./albums.webp','./collect.webp','./editions.webp','./ispy.webp','./fanlight.webp','./wishclub.webp','./app.js','./style.css','./wish.css','./welcome.css','./intro.js','./fsrs.js','./wichu.webp','./faces.webp','./lex.json','./forms.json','./grammar.json','./human/10977160254378908804.mp3','./human/12145348007686045119.mp3','./human/12265081892466214820.mp3','./human/14154979965794171986.mp3','./human/1416177326007218553.mp3','./human/1478576020790792171.mp3','./human/14923514979432720500.mp3','./human/15001342224327711142.mp3','./human/15605635528416109564.mp3','./human/15617937626652407151.mp3','./human/16612148762288446761.mp3','./human/16694758220433020020.mp3','./human/17007177086593391426.mp3','./human/17019427907352347355.mp3','./human/17483575388071590273.mp3','./human/2100118293244300945.mp3','./human/310862897793026775.mp3','./human/3213569289038173870.mp3','./human/430955191950405910.mp3','./human/5548896353749400376.mp3','./human/7857542809847393642.mp3','./human/9072365577068574126.mp3','./human/9583556477857156844.mp3','./human/lessons.json','./dialogues.txt','./ocr/tesseract.min.js','./ocr/worker.min.js','./ocr/tesseract-core-lstm.wasm.js','./ocr/kor.traineddata.gz',...talks21.flatMap((_,i)=>['q','s','w'].map(k=>'./voice21/'+i+k+'.mp3')),'./vocabulary.js','./lessons.txt',...lessons.flatMap((x,i)=>['./audio/'+i+'s.mp3','./audio/'+i+'w.mp3','./audio/'+i+'q.mp3','./audio/'+i+'r.mp3'])],size=0
+ urls=urls.filter(u=>!/^\.\/[^/]+\.(js|css)$/.test(u)||u==='./intro.js')
+ urls.push('./course.js','./course.css','./index.html')
  for(let [i,url] of urls.entries()){el.textContent='校验中 '+(i+1)+' / '+urls.length;let r=await a.match(url);if(!r){await a.add(url);r=await a.match(url)}size+=(await r.blob()).size}
  el.textContent='核心资源完整 · '+lessons.length+' 课 + 24 节双人对话 · 含伙伴配音 · '+(size/1048576).toFixed(1)+' MB'
  }catch(e){el.textContent='无法完成缓存校验 · '+e.message}
@@ -1415,7 +1417,7 @@ function boot(){
  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('summary,button:not(:disabled)'))return;if(e.target.matches('input,textarea,select')||$('dialog')||!$('.quiz'))return;if(['1','2','3'].includes(e.key))document.querySelectorAll('.opt')[+e.key-1]?.click();else if(e.key==='Enter')$('.quiz .primary')?.click();else if(e.key==='Escape')$('.quiz .row button')?.click()})
 }
 
-const bank=await (await fetch('./lex.json')).json()
+const bank=await window.courseData('lex.json')
 const wordIdx=new Map(bank.map((w,i)=>[w[0],i])),stages=['发音入门','TOPIK 1','TOPIK 2','TOPIK 3','TOPIK 4'],volumes=[15,60,80,100,120],cuts=[0,100,800,1600,3000,5000],courseBlocks=[]
 const basics=['元音与应答','辅音与介绍','拼读家人称谓','收音与亲属','固有数词','双收音与时间','星期与连音','饮食与紧音','生活动词','读写与音变','动作与状态','形容词','疑问词','指示代词','日常表达']
 for(let v=0;v<5;v++)for(let j=0;j<volumes[v];j++){
@@ -1538,9 +1540,13 @@ function daily123(){
  if(!v)return
  const area=document.createElement('div')
  area.className='listen123'
- area.innerHTML='<b>每日原声 · 今天听懂了吗？</b><p>打开官方回放，按标注时间听第一句。展开下方译文，跟读一遍，再试着用韩语回复。</p><button class="soft wide">听第一句</button>'
+ area.innerHTML='<b>每日原声 · 今天听懂了吗？</b><p>按时间找到官方回放，或用设备朗读第一句。展开下方译文，跟读一遍，再试着用韩语回复。</p><button class="soft wide">听第一句</button>'
  v.before(area)
  area.querySelector('button').onclick=()=>document.querySelector('#real46 a').click()
+ const demo=document.createElement('button')
+ demo.className='white wide';demo.textContent='设备朗读第一句 · 合成音'
+ demo.onclick=()=>say(clip[4][0][2],true)
+ if(clip[4]?.[0]?.[2])area.append(demo)
  const finish=document.createElement('button')
  finish.className='primary wide'
  finish.textContent=heard123()?'今天已完成 · 回到首页':'完成今日原声'
@@ -1726,7 +1732,7 @@ function libraryView(v=stage){
  }
  let active=$('.cover.sel');if(active)active.parentElement.scrollLeft=active.offsetLeft-active.parentElement.offsetLeft-8
 }
-const forms=await (await fetch('./forms.json')).json()
+const forms=await window.courseData('forms.json')
 const learned=glossary(L,w=>!!(forms[w]||wordIdx.has(w)||dictionary[w]||fanEntry(w)||fanWords[w]||lessons.some(x=>x[1]===w)),q=>ask(q,'','word'))
 window.addEventListener('storage',e=>{
  if(e.key==='myTerms')learned.refresh()
@@ -2386,7 +2392,7 @@ function annual(){
  let im=new Image;im.onload=()=>g.drawImage(im,405,50,475,475);im.src='wichu.webp'
  window.exportYear20=()=>c.toBlob(b=>download(b,'Wish-'+y+'.png'))
 }
-const talks21=(await (await fetch('dialogues.txt')).text()).trim().split('\n').map(l=>l.split('|'))
+const talks21=(await window.courseData('dialogues.txt')).trim().split('\n').map(l=>l.split('|'))
 const goals21=['征求许可','询问对方意愿','标出具体时间','询问所在位置','请求试一试','尊敬地询问身份','请对方帮忙','委婉说明愿望','表达必要性','说明原因','尊敬地询问过去的事','询问将来的计划','邀请对方共同商议','表示没能做到','假设一种情况','询问是否可行','回顾以前的愿望','用过去的动作修饰名词','表示引人注意','询问对方的看法','引出想实现的目标','指出变化的起点','限定判断的依据','把建议转述为定语']
 const modes21=['听懂上句','自然接话','句型辨析','听写回应'],letters21='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ',sample21='가 나 다 라 마 바 사 아 자 차 카 타 파 하 아 야 어 여 오 요 우 유 으 이'.replaceAll(' ','')
 const session21=i=>i>=7000&&i<7000+talks21.length*4, pen21=i=>i>=7200&&i<7224
@@ -2577,7 +2583,7 @@ function script21(){download(new Blob(['\ufeff文件名\t台词\n'+Array.from(vo
 Object.assign(window,{localOCR21,studio21,script21})
 loadTracks21()
 
-const natural22=await (await fetch('./human/lessons.json')).json()
+const natural22=await window.courseData('human/lessons.json')
 const isHuman22=id=>id>=7300&&id<7300+natural22.length*2
 function naturalList22(){
  const count=natural22.flatMap((_,n)=>[7300+n*2,7301+n*2]).filter(heard).length
