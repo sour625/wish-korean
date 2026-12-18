@@ -1,0 +1,83 @@
+html{scroll-padding-bottom:110px}
+:root{--radius:24px;--glassEdge:color-mix(in srgb,var(--ink) 8%,transparent)}
+:root body .panel,:root body .quiz,.strip34,.launch60>button,.extras60{border:1px solid var(--rim30);box-shadow:0 6px 24px #193d3610,inset 0 1px 0 var(--rim30),0 0 0 .5px var(--glassEdge);backdrop-filter:blur(20px) saturate(125%);-webkit-backdrop-filter:blur(20px) saturate(125%)}
+:root body :is(button,summary,a,input,select,textarea){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:root body :is(button,a,summary,input,select,textarea):focus-visible{outline:3px solid var(--action);outline-offset:3px}
+:root body :is(textarea,input:not([type=checkbox],[type=radio]),select){font-size:max(16px,1em);min-width:0;max-width:100%;scroll-margin-block:85px}
+:root body :is(.heading,.buttons50,.tools20,.tabs,.factions){flex-wrap:wrap}
+:root body .bar nav button{min-height:44px}
+.launch60{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.launch60 button{display:flex;flex-direction:column;align-items:start;gap:5px;padding:17px 20px;color:var(--ink);background:var(--surface30);border-radius:20px;text-align:left}
+.launch60 button.soft{background:linear-gradient(118deg,color-mix(in srgb,var(--lime) 34%,var(--panel)),var(--surface30))}
+.launch60 button small{font-size:12px;color:var(--sub);font-weight:500}
+.launch60 button b{font-size:17px;letter-spacing:-.04em}
+.companions60{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+:root body .companions60>*{min-width:0;margin:0;padding:18px}
+.companions60 .strip34:only-child{grid-column:1/-1}
+.memory60 .pal50{align-items:center}.memory60 .buttons50{margin-bottom:0}
+.extras60{background:var(--surface30);padding:2px 18px;margin:16px 0;border-radius:20px}
+.extras60>summary,#studio60 summary{padding:13px 2px;cursor:pointer;color:var(--ink);font-weight:620}
+.wave60{display:flex;height:58px;align-items:center;gap:1px;margin:6px 0}
+.wave60:empty{display:none}
+.wave60 i{background:var(--action);border-radius:4px;flex:1}
+#wave60 i{opacity:.72}
+#vocab60:not([hidden]){display:flex;flex-wrap:wrap;gap:5px}
+#vocab60 button{min-height:44px}
+#studio60{margin:12px 0;border-block:1px solid var(--rule)}
+#sub48 p{padding:8px;border-inline-start:3px solid transparent;border-radius:10px;margin-block:6px;cursor:pointer}
+#sub48 .active60{background:color-mix(in srgb,var(--lime) 26%,var(--panel));border-color:var(--action)}
+:root body .room48.immersive60{max-width:770px;margin:auto;display:block}
+.room48.immersive60 #list48{display:none}
+:root .room48.immersive60 video{max-height:50svh;object-fit:contain}
+#paper60{font:15px/1.5 sans-serif;container-type:inline-size;padding-block:12px}
+#paper60 span{display:inline-block;text-align:center;vertical-align:top;width:5%;aspect-ratio:1;white-space:pre;font-size:clamp(10px,3.9cqi,20px);border:1px solid var(--rule)}
+.confidence60,.members60{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:13px}
+.confidence60 button,.members60 button{min-height:44px;padding:9px 4px;font-size:14px}
+.members60 button{flex-direction:column}
+.members60 .cut34{width:46px;height:46px}
+.chart60{display:flex;justify-content:space-around;align-items:flex-end;margin:18px 0}
+.chart60 div{display:grid;justify-items:center;gap:5px}
+.chart60 i{width:12px;background:var(--action);border-radius:8px}
+.chart60 small{font-size:11px}
+@media(min-width:850px){
+.members60{grid-template-columns:repeat(6,1fr)}
+body .room48:not(.immersive60){display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:start}
+.room48 #list48{position:sticky;top:16px;max-height:94svh;overflow:auto}
+.room48 #queue48{max-height:none}
+}
+@media(max-width:930px){
+:root body .bar nav button{padding-inline:8px}
+.launch60{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.companions60{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:740px){
+:root body .bar nav button{padding:5px 0;min-height:50px;font-size:12px}
+:root body main{padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+:root body.typing60 .bar nav{display:none}
+.launch60{margin:12px 0}
+.launch60 button{padding:13px 12px;gap:3px;border-radius:17px}
+.launch60 button small{font-size:11px}
+.launch60 button b{font-size:16px}
+:root body .companions60>*{padding:14px}
+:root body :is(.panel,.quiz,.heading,.heroText,.class45>*,.studioHead){min-width:0;overflow-wrap:anywhere}
+:root body .seg50 select{font-size:16px;text-overflow:ellipsis}
+:root body .room48 .buttons48 button{min-height:46px}
+}
+@keyframes in60{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes yes60{40%{transform:scale(1.012);box-shadow:0 0 24px #92da9b60}}
+@keyframes star60{from{opacity:.2;transform:translateY(12px) rotate(-6deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.noMotion) main>section:first-child,html:not(.noMotion) main>.space45{animation:in60 .22s ease-out}
+html:not(.noMotion) .quiz .opt.good{animation:yes60 .42s ease-out}
+html:not(.noMotion) .quiz.center>.face{animation:star60 .55s ease-out}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.noMotion *,html.noMotion *::before,html.noMotion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+.ticket60{padding:18px;border-radius:18px;border:1px dashed var(--sub);position:relative;overflow:hidden;min-height:119px}
+.ticket60 h3{font-size:clamp(16px,3vw,23px);margin:10px 0 4px;letter-spacing:-.04em}
+.ticket60 span{font-size:13px}
+.ticket60 .cut34{position:absolute;right:12px;top:10px;width:36px;height:36px;transform:rotate(8deg)}
+.earned60{background:linear-gradient(125deg,var(--surface30),color-mix(in srgb,var(--lime) 30%,var(--panel)));border:1px solid var(--rim30)}
+@media(max-width:420px){.ticket60{padding:12px}.ticket60 .cut34{width:28px;height:28px}}
+@media(min-width:800px){.class45>aside:first-child{grid-column:1/-1}.class45>aside:last-child{grid-column:2;grid-row:2}.class45>section{grid-column:1;grid-row:2}}

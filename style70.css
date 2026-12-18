@@ -1,0 +1,38 @@
+.studio70{--edge70:color-mix(in srgb,var(--ink) 11%,transparent);max-width:1024px;margin:auto;padding-bottom:calc(3rem + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.studio70 [hidden],#reply70[hidden],#script70[hidden],#go70[hidden]{display:none!important}
+.studio70 :is(button,select,input){min-height:44px;max-width:100%;white-space:normal}
+.studio70 input:not([type=checkbox]),.studio70 textarea,.studio70 select{font-size:16px;width:100%;margin:8px 0;border-radius:15px}
+.studio70 input[type=checkbox]{width:20px;vertical-align:middle;margin-right:8px}
+.studio70 label{display:block;margin-block:8px}
+.studio70 .panel{min-width:0;margin:0 0 14px;padding:clamp(16px,3vw,28px)}
+.studio70 h3{margin:0 0 10px;letter-spacing:.015em}
+.studio70 small{font-size:14px;line-height:1.55;color:var(--sub)}
+.studio70 h3>small:first-child{font-variant-numeric:tabular-nums;letter-spacing:.12em;color:var(--action);margin-right:6px}
+.studio70 details{padding:10px 0;border-bottom:1px solid var(--edge70)}
+.studio70 summary{min-height:38px;padding:8px 0;cursor:pointer}
+body .studio70 .entry70{display:flex;justify-content:space-between;text-align:left;align-items:center;padding:12px 0;gap:12px;background:transparent;color:var(--ink);box-shadow:none;border:0;border-bottom:1px solid var(--edge70);border-radius:0;width:100%;font-size:16px;font-weight:520;line-height:1.55}
+.studio70 .entry70:last-child{border-bottom:0}
+.entry70 span:last-child{color:var(--sub);font-size:20px}.entry70 small,.line70 small,.duo70 small{display:block;margin:4px 0}
+.studio70 .chips70{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.chips70 button{padding:9px 13px;flex:auto;font-size:15px}
+.studio70 .lead70{background:linear-gradient(120deg,color-mix(in srgb,var(--mist) 31%,var(--paper)),var(--paper))}
+:is(.night,.dark) .studio70 .lead70{background:color-mix(in srgb,var(--deep) 85%,#293844)}
+.line70{margin:16px 0;padding-top:12px;border-top:1px solid var(--edge70)}
+.line70 b{display:block;font-size:1.24em;line-height:1.6}
+.studio70 .line70 button{margin:3px}
+.studio70 p{white-space:pre-line}
+.duo70{display:flex;align-items:center;gap:16px;padding:10px 0}.duo70>:first-child{display:block;width:66px;height:58px;flex:none;background-repeat:no-repeat}
+#clock70{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.studio70 progress{accent-color:var(--action);width:100%}
+.studio70 [lang=ko],#sub48 p,.studio70 textarea{font-size:var(--k70,100%);line-height:1.75}
+.studio70 b[lang=ko]{font-size:calc(var(--k70,100%) + 4px)}
+@media(min-width:760px){.grid70{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 16px}.grid70>section:last-child{grid-column:1/-1}.grid70>section:last-child button.entry70{display:inline-flex;width:47%;margin-right:2%}.studio70>.panel:only-child{max-width:780px;margin-inline:auto}}
+@media(max-width:540px){.studio70 .chips70{gap:6px}.studio70 .chips70 button{min-height:44px;padding-inline:10px}.studio70 .row{flex-wrap:wrap}.studio70 input,.studio70 textarea{font-size:max(16px,var(--k70))!important}.controls70{flex-wrap:wrap}}
+.controls70{display:flex;align-items:center;gap:8px;margin-block:8px;flex-wrap:wrap}.controls70>*{flex:1;min-width:100px;min-height:44px}
+html.no70 *,html.no70 *:before,html.no70 *:after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:no-preference){.studio70 button:active,.quiz .opt:active{transform:scale(.981);transition:transform .12s ease-out}.studio70 .panel{animation:enter70 .22s ease-out}.duo70>:first-child{animation:hello70 .58s ease-in-out}@keyframes enter70{from{opacity:.3;transform:translateY(4px)}}@keyframes hello70{45%{transform:translateY(-3px) rotate(-4deg)}}}
+html[data-album70] body .art30.landing{background-image:var(--sky70)!important}
+html[data-album70]:not(.dark):not(.night) body{background-color:var(--paper);background-image:linear-gradient(145deg,color-mix(in srgb,var(--mist) 36%,transparent),transparent 70%)}
+html[data-album70] .primary{background:linear-gradient(125deg,var(--lime),var(--mist));color:var(--deep)}
+html[data-album70].dark body .art30.landing,html[data-album70].night body .art30.landing{background-image:linear-gradient(130deg,#162034eb,#1a223ee6),var(--sky70)!important}
+#aiStop70{position:fixed;z-index:1050;bottom:calc(86px + env(safe-area-inset-bottom));right:5vw}

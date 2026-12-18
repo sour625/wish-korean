@@ -1,0 +1,34 @@
+Wish Korean · 词库出处与许可
+lex.json 为 CC BY-SA 3.0 改编数据，可按相同许可分享。https://creativecommons.org/licenses/by-sa/3.0/
+原始词典：韩国国立国语院 한국어기초사전 https://krdict.korean.go.kr/
+Multilingual Korean Basic Dictionary, hac541309, https://huggingface.co/datasets/hac541309/basic_korean_dict 1ba29964518a8e859e5898cdeacfc46ff8215a60 (CC BY-SA 3.0；原始词典标示 CC BY-SA 2.0)。
+排序参考：Open Yonsei Korean Vocabulary contributors, “Open Yonsei Korean Vocabulary dataset”, version 0.1.0, CC BY-SA 3.0. https://github.com/Theodosia-N/Korean-vocabulary
+改动：筛选分级条目、抽取代表义及韩语例句、压缩字段、整理部分释义、按学习阶段和话题重排。课程自定级别，不代表官方大纲、指定教材或考试词表。
+
+forms.json 沿用上方词典数据与 CC BY-SA 3.0 许可。使用 Kiwi / kiwipiepy 分析课文与例句中的韩语词形，合并词干、助词和词尾，补充了自编中文注释与读音索引。自动拆解并非逐条人工审校，存在多义词、同音词、专名和分词误差。个人 AI 词条单独储存在浏览器中，不属于内置词库。
+grammar.json 由 Kiwi / kiwipiepy 结合课程词表生成，采用 CC BY-SA 3.0。按词典代表义生成常见语尾的形态示例，未逐条人工审核，多义或不规则词可能有不同活用。
+
+2.1 双人情景课为原创练习，语音为韩语合成音。补充对话词形与语境释义，许可沿用词库说明。
+本机文字识别使用 Tesseract.js 5.1.1、tesseract.js-core 5.1.1 与 tessdata_fast 韩语数据。Apache 2.0 许可见 ocr/LICENSE.txt。韩语模型仅做 gzip 压缩。
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+https://github.com/tesseract-ocr/tessdata_fast
+
+真人精听 · Google FLEURS (A. Conneau et al., 2022), Korean / ko_kr, dev split. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/datasets/google/fleurs/tree/main/data/ko_kr
+录音按原文件编号保留，转换为单声道 MP3，统一响度。原文来自 dev.tsv，附加中文翻译和自编练习。
+1577 表达意见 10977160254378908804
+1651 间隔年 15617937626652407151
+1607 小镇散步 16694758220433020020
+1545 咖喱浓度 7857542809847393642, 16612148762288446761, 9072365577068574126
+1657 旅行变更 5548896353749400376, 1478576020790792171
+1561 当地交通 17483575388071590273, 1416177326007218553
+1552 数据发布 430955191950405910
+1621 服饰文化 17019427907352347355, 9583556477857156844
+1658 数量限制 14154979965794171986, 310862897793026775, 12265081892466214820
+1638 旅行亮点 14923514979432720500, 15605635528416109564, 17007177086593391426
+1639 写作与读者 3213569289038173870, 12145348007686045119
+1544 昆虫飞行 2100118293244300945, 15001342224327711142
+3.8 WISHDOLL 角色固定台词使用韩语 SunHiNeural 合成语音，按角色分别调整音高、节奏、频段和响度，未使用成员录音。
+3.9 增加 78 条 SunHiNeural 合成的伙伴语音。阶段歌单以歌曲名命名，仅用于标记课程进度。
+4.0 TOPIK 专项与分科计时卷为词库及情景模板生成的自编练习。听力配音采用 ko-KR-SunHiNeural 和 ko-KR-InJoonNeural。历年公开题只提供索引，不含转载真题。

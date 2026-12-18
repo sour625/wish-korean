@@ -1,0 +1,51 @@
+.cut34{display:grid;place-items:center;width:52px;aspect-ratio:1;flex:none;filter:drop-shadow(0 2px 2px #30414120);pointer-events:none}
+.cut34>span{display:block;background-image:url(./dolls.jpg);background-repeat:no-repeat}
+.strip34,.react34,.end34,.entry34{display:flex;align-items:center;gap:10px;min-width:0}
+.strip34{background:linear-gradient(105deg,color-mix(in srgb,var(--tint) 17%,var(--surface30)),var(--surface30));border:1px solid var(--rim30);border-radius:24px;padding:6px 12px;margin:14px 0 6px}
+.strip34 button,.guests34 button,.roll34 button,.end34{background:transparent;color:inherit;border:0;box-shadow:none;padding:0}
+.strip34 button:first-child{display:flex;flex:1;min-width:0;gap:12px;text-align:left;align-items:center;justify-content:flex-start}
+.strip34 button+button{font-size:12px;flex:none;padding:0 6px;color:var(--sub)}
+.strip34 :is(strong,small,em),.end34 small,.entry34 small{display:block;line-height:1.42;white-space:normal}
+.strip34 strong{font-size:15px;overflow-wrap:anywhere}
+.strip34 small{font:700 10px/1.6 system-ui;letter-spacing:.12em}
+.strip34 em{font:12px/1.55 system-ui;color:var(--sub)}
+.crew34,.roll34,.guests34,.tabs34{display:flex;align-items:center;justify-content:center}
+.crew34{flex:none}
+.crew34:has(:nth-child(3)){display:grid;grid-template-columns:repeat(3,1fr)}
+.crew34:has(:nth-child(3)) .cut34{width:26px}
+.guests34{position:absolute;right:4%;top:12%;z-index:3;flex-direction:column;max-height:72%;display:grid;grid-template-columns:repeat(2,1fr)}
+.guests34 button{min-width:44px;min-height:44px}
+.guests34 .cut34{width:43px}
+.guests34 button:only-child .cut34{width:62px}
+.six34{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hub34 .six34 button,.tabs34 button{display:flex;flex-direction:column;gap:4px;align-items:center;min-width:0;padding:9px 3px;color:inherit;background:var(--surface30);border:1px solid var(--rule);border-radius:17px;font-size:11px;white-space:normal}
+.six34 small{font-size:11px;line-height:1.4}
+.hub34 button[aria-pressed=true]{border-color:currentColor;background:color-mix(in srgb,var(--tint,#acde69) 20%,var(--surface30))}
+.tabs34{gap:5px;margin:12px 0}.tabs34 button{flex:1;font-size:13px;min-height:44px}
+.letter34{text-align:center;padding:16px;background:linear-gradient(155deg,color-mix(in srgb,var(--tint) 18%,transparent),transparent);border-radius:22px}
+.letter34 .cut34{width:118px;margin:auto}.letter34 details{margin-top:14px}
+.react34{margin:8px 0;font-size:14px}.react34 .cut34{width:34px}.react34 small{font-size:12px}
+.end34{margin:10px auto;padding:8px;white-space:normal;color:var(--ink)}
+.end34 .crew34{display:flex}.end34 .crew34 .cut34{width:clamp(26px,6vw,47px)}
+.end34:has(.crew34 :nth-child(3)){flex-direction:column}
+.stamp34 .cut34{width:25px;margin:auto}
+.diary34 canvas{width:100%;max-width:365px;display:block;margin:12px auto;touch-action:none;border-radius:15px}
+.roll34 button{flex:1;min-width:0;min-height:44px;opacity:.45}
+.roll34 button[aria-pressed=true]{opacity:1}
+.roll34 .cut34{width:min(100%,49px)}
+.entry34{margin:6px 0;font-size:13px}.entry34 .cut34{width:38px}
+.diary34 .row small{font-size:11px;text-align:center}
+.obj32>.cut34{width:90%;height:auto;background:none}
+@media(max-width:400px){.six34{grid-template-columns:repeat(2,minmax(0,1fr))}.strip34{padding:8px}.strip34 button:first-child{gap:7px}.strip34 strong{font-size:14px}.strip34 .crew34:has(:nth-child(3)) .cut34{width:21px}}
+@media(prefers-reduced-motion:no-preference){
+html:not(.calm30,.noMotion) :is(.yes34,.letter34,.end34) .cut34{animation:hello34 .42s ease-out}
+html:not(.calm30,.noMotion) .no34 .cut34{animation:think34 .46s ease-out}
+@keyframes hello34{45%{transform:translateY(-12%) rotate(-6deg)}75%{transform:rotate(4deg)}}
+@keyframes think34{50%{transform:rotate(14deg)}}
+}
+.obj32.pin34{--scale33:1}.obj32.pin34>.cut34{display:grid}.pin34>.cut34>span{min-height:0}
+button.tip34{background:transparent;box-shadow:none;color:var(--ink);padding:5px 0;border:0;gap:10px;display:flex;text-align:left;align-items:center;justify-content:start;white-space:normal;font-size:13px;font-weight:500;margin:0 0 10px}
+.tip34 small{display:block;font:650 10px/1.6 system-ui;letter-spacing:.09em;color:var(--sub)}
+.tip34 .cut34{width:41px}
+.meter30 .stars34{display:flex;justify-content:space-between;margin-top:4px;pointer-events:none}
+.stars34 span{width:10px;height:10px;clip-path:polygon(50% 0,64% 32%,100% 37%,72% 62%,79% 100%,50% 81%,17% 100%,25% 62%,0 37%,35% 32%)}

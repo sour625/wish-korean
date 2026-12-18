@@ -1,0 +1,148 @@
+/* Wish Korean • unified reading and touch rhythm */
+:root{--space103:clamp(12px,1.65vw,18px);--pad103:clamp(16px,2.2vw,24px);--curve103:clamp(19px,2.6vw,26px);--quiet103:color-mix(in srgb,var(--ink) 71%,transparent)}
+:root body main:not(:has(.quiz)),:root body header .bar{width:min(92%,1100px)}
+:root body:not(.studying) main{padding-top:clamp(14px,2vw,24px);padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+:root body main .heading{align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 var(--space103)}
+:root body main .page103 h2{font-size:clamp(23px,3vw,29px);letter-spacing:-.025em;line-height:1.3}
+:root body main .page103 button{min-height:44px;padding:9px 16px;font-size:14px}
+:root body main :is(.panel,.quiz){border-radius:var(--curve103)}
+:root body main :is(.mine103,.shelves,.review103,.profile103) .panel, :root body main .albumlist+.panel{padding:var(--pad103);margin:0;min-width:0}
+:root body main :is(.panel,.units,.shelves) .tile{align-items:center;gap:12px;min-height:60px;padding:14px 0;border-bottom:1px solid var(--rule);white-space:normal}
+:root body main .panel .tile:last-child{border-bottom:0}
+:root body main .panel .tile>.icon{width:26px;height:30px;flex:0 0 26px;padding:0;border-radius:0}
+:root body main .panel .tile>.icon svg{width:22px;height:22px}
+:root body main .panel .tile>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+:root body main .panel .tile b{font-size:16px;font-weight:650;letter-spacing:0;line-height:1.4;margin:0}
+:root body main .panel .tile small{font-size:13px;line-height:1.5;margin-top:3px;color:var(--quiet103);font-weight:450;white-space:normal;overflow-wrap:anywhere}
+:root body main .panel .tile>svg:last-child{width:17px;opacity:.68}
+:root body main :is(.mine103,.shelves,.review103,.profile103) h3{font-size:17px;font-weight:720;line-height:1.45;overflow-wrap:anywhere}
+:root body main :is(button,input,summary,select,textarea):focus-visible{outline:2px solid var(--action);outline-offset:3px}
+:root body main :is(.wide,.primary):not(.mini){min-height:44px}
+:root body main :is(.daily90,.more90,.companions60,.extras60,.focus100){max-width:none;width:100%;margin:var(--space103) 0;gap:var(--space103)}
+:root body main .focus100{margin:4px 0;padding-inline:2px;gap:4px}
+:root body main .focus100+.daily90{margin-top:4px}
+:root body main :is(.daily90 .entry90,.companions60>*,.more90,.extras60,.drawer103){border-radius:var(--curve103)}
+:root body main :is(.more90,.extras60,.drawer103){padding:0 var(--pad103);background:var(--surface30);border:1px solid var(--rim30);box-shadow:0 5px 20px #24463908}
+:root body main :is(.more90,.extras60,.drawer103)>summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:10px 0;cursor:pointer;list-style:none;font-weight:650;font-size:15px;color:var(--ink)}
+:is(.drawer103,.more90,.extras60)>summary::-webkit-details-marker{display:none}
+:root body main :is(.drawer103,.more90,.extras60)>summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 5px 4px 10px;opacity:.65}
+:root body main :is(.drawer103,.more90,.extras60)[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+:root body main .drawer103{margin:var(--space103) 0}
+:root body main :is(.options103,.courseTools,.launch103,:where(.reviewGrid103 aside)>.tools20){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0;overflow:visible;padding:0}
+:root body main :is(.options103,.courseTools){padding-bottom:16px}
+:root body main .options103 :is(.links45,.tools20){display:contents}
+:root body main :is(.options103,.courseTools,.launch103,:where(.reviewGrid103 aside)>.tools20) button{padding:9px 4px;white-space:normal;font-size:14px;line-height:1.45;min-height:44px;border-radius:15px;margin:0;min-width:0}
+:root body main :is(.sectionTabs,.reviewGrid103 .tabs){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface30);border:1px solid var(--rim30);border-radius:19px;margin:0 0 var(--space103)}
+:root body main :is(.sectionTabs,.reviewGrid103 .tabs) button{padding:9px 3px;min-height:44px;border:0;border-radius:15px;font-size:14px;background:none;box-shadow:none;color:var(--quiet103)}
+:root body main :is(.sectionTabs,.reviewGrid103 .tabs) button.soft{background:color-mix(in srgb,var(--lime) 58%,var(--panel));color:var(--ink);box-shadow:0 2px 8px #1936350b}
+:root body main .albumlist{gap:12px;margin:0 0 calc(var(--space103) - 4px);padding:4px}
+:root body main .albumlist .cover{min-width:0;min-height:130px;aspect-ratio:1.38;text-align:left;line-height:1.35;padding:13px;border-radius:18px}
+:root body main .albumlist .cover b{font-size:clamp(15px,1.8vw,18px);overflow-wrap:anywhere}
+:root body main .albumlist .cover span{font-size:12px}
+:root body main .albumlist .cover.sel{outline-offset:1px}
+:root body main .units{gap:0 28px}
+.profile103,.pair103,.reviewGrid103,:root body main .mine103,:root body main .shelves,.mine103>div,.mine103>aside,.reviewGrid103>aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space103);margin:0;align-items:stretch}
+:root body main .mine103,.pair103{margin-top:var(--space103)}
+:root body main .shelves{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+:root body main .mine103,.reviewGrid103{align-items:start}
+.mine103>div,.mine103>aside,.reviewGrid103>aside{grid-template-columns:minmax(0,1fr);align-content:start}
+.reviewGrid103{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)}
+:root body main .reviewGrid103 aside>*{margin:0;min-width:0}
+:root body main .reviewGrid103 aside .tools20{grid-template-columns:repeat(3,minmax(0,1fr))}
+:root body main .pair103>*{margin:0;border-radius:var(--curve103);min-width:0;padding:var(--pad103)}
+:root body main .pair103 .studioHead{min-height:175px}
+:root body main .pair103 h2{font-size:clamp(21px,2.6vw,30px)}
+:root body main .pair103 .listen45 small{white-space:normal;overflow-wrap:anywhere}
+:root body main .pair103 .listen45 b{font-size:clamp(18px,2vw,23px);margin:5px 0}
+:root body main .profile103 .panel{display:grid;align-content:center;gap:12px}
+.profile103 .week{margin:0}.profile103 .tiny{flex-shrink:0}
+.book103{display:flex;align-items:center;justify-content:flex-start;gap:clamp(12px,2vw,24px);padding:var(--pad103);background:var(--sky30);text-align:left;border-radius:var(--curve103);border:1px solid var(--rim30);color:#213e37}
+.book103>svg{margin-left:auto;width:18px}.book103 b{font-size:clamp(16px,2vw,21px);letter-spacing:.04em}.book103 small{display:block;color:inherit;margin-top:5px;font-size:13px;font-weight:500}
+.jacket103{display:grid;place-items:center;flex:none;width:clamp(64px,8vw,86px);aspect-ratio:.79;background:linear-gradient(90deg,#e7eadb 7%,#faf9ed 8%);border-radius:4px 11px 11px 4px;box-shadow:0 2px 0 #e1decb,0 7px 13px #264f3819;transform:rotate(-6deg)}
+.jacket103 .cut34{width:75%;margin-left:6%}
+:root body main .wb102{max-width:none}
+.wb102 .paper102,.wb102 .panel{border-radius:var(--curve103);padding:var(--pad103)}
+:root body main .wb102 .spread102{gap:var(--space103)}
+.wb102 .tabs102{margin:0 0 var(--space103);border-radius:19px}
+.wb102 .tabs102 button{min-height:44px;border-radius:15px}
+.wb102 .journal102 aside .row{flex-wrap:wrap}
+.wb102 .journal102 .form102 .swatches102{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.wb102 .journal102 .form102 .swatches102 button{padding:7px 0;font-size:13px}
+.wb102 .paper102 .primary{color:#203a30;background:#c0eb9a}
+.wb102 .paper102 .link{color:#304c42}
+.wb102 .form102>small{line-height:1.55}
+.wb102 .form102>label input[type=file]{font-size:14px}
+.wb102 .form102 .pick102{margin:0}
+.wb102 .paper102 .kicker102{margin-bottom:14px}
+:root body main .wb102 .paper102>button.wide{margin-top:8px}
+:root body main .wb102 .form102>button.wide{margin:0}
+@media(max-width:965px){
+ :root body main .shelves{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root body main .shelves>.panel:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:25px}
+ .shelves>.panel:last-child>h3{grid-column:1/-1}
+ :root body main .albumlist .cover{padding:10px;aspect-ratio:1}
+ :root body main .pair103 .studioHead .primary{padding:11px 15px}
+}
+@media(max-width:790px){
+ .reviewGrid103,:root body main .mine103,.profile103,.pair103{grid-template-columns:minmax(0,1fr)}
+ :root body main .mine103>aside{margin:0}
+ :root body main .pair103 .studioHead{min-height:162px}
+ :root body main .pair103 .studioHead .face{max-width:155px}
+ :root body main .albumlist{display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+ :root body main .albumlist .cover{flex:0 0 clamp(128px,36vw,170px);min-height:128px;scroll-snap-align:center}
+ .wb102 .journal102 aside .calendar102{margin:0}
+}
+@media(max-width:680px){
+ :root body main .shelves,:root body main .shelves>.panel:last-child{grid-template-columns:minmax(0,1fr)}
+ :root body main .units:not([hidden]){display:block}
+ :root body main :is(.options103,.courseTools,.launch103){grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root body main .courseTools button:last-child{grid-column:1/-1}
+ :root body main .panel .tile b{font-size:15px}
+ :root body main .panel .tile{gap:10px;padding-block:12px}
+ :root body main .daily90{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ :root body main .daily90 .entry90{padding:13px;min-width:0}
+ :root body main .daily90 strong{font-size:14px;line-height:1.45}
+ :root body main .pair103 .listen45{padding:15px 17px}
+ :root body main .pair103 .listen45 b{margin:0;font-size:17px}
+ :root body main .wb102 .heading{flex-wrap:nowrap;gap:4px}
+ .wb102 .heading button{padding-inline:4px}
+ .wb102 .heading small{font-size:11px}
+ .wb102 .form102 .row{gap:6px}
+ .wb102 .paper102 .row>button{padding:9px 10px;font-size:14px}
+ .wb102 .calendar102 button{min-height:38px}
+ .wb102 .journal102 .form102 .swatches102 button{font-size:12px}
+}
+@media(max-width:370px){
+ .wb102 .heading small{display:none}
+ :root body main .albumlist .cover{flex-basis:122px}
+ .wb102 .paper102 .row>button{padding-inline:6px}
+ :root body main .pair103 .studioHead .face{width:30%}
+ :root body main .daily90 .entry90{padding:11px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ :root:not([data-motion="off"]) .book103:hover .jacket103{transform:rotate(-2deg)}
+ .jacket103{transition:transform .22s ease}
+}
+.wb102 .dates103{margin:0;padding:0;min-width:0;border:0;box-shadow:none;background:none}
+.wb102 .dates103>summary{font-size:14px;font-weight:650;cursor:pointer;min-height:42px;padding:10px 0}
+.wb102 .dates103[open]>:not(summary){margin-top:10px}
+.wb102 .dates103 .calendar102{margin-bottom:8px}
+.wb102 .journal102 aside>details{margin:0}
+.wb102 .journal102 aside{gap:6px}
+@media(min-width:790px) and (max-width:849px){
+ .wb102 .spread102{grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr)}
+ .wb102 .journal102{grid-template-columns:300px minmax(0,1fr)}
+ .wb102 .journal102 aside.panel{padding:12px}
+ .wb102 .paper102 .row>button{padding-inline:8px;font-size:14px}
+}
+@media(max-width:789px){
+ :root body main .wb102 .journal102 aside.panel{padding:6px 16px}
+ .wb102 .journal102 aside>details:nth-child(2){padding:0;box-shadow:none;background:none;border:0;border-top:1px solid var(--rule);border-radius:0}
+ .wb102 .journal102 aside summary{font-size:14px}
+}
+@media(max-width:740px){
+ :root body header .bar nav{bottom:max(10px,env(safe-area-inset-bottom))}
+ :root body main .page103 button{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){:root body .bar nav:before{transition:none!important}}
+

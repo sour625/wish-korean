@@ -1,0 +1,85 @@
+html.waking,html.waking body{overflow:hidden}
+.waking #sticker .face{visibility:hidden;animation:none!important}
+#welcome{position:fixed;inset:0;isolation:isolate;z-index:2147483600;overflow:hidden;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;color:var(--pen);--diam:min(66vw,40vh,360px);--diam:min(66vw,40svh,360px);--cy:42%;--shine:#ffffffd9}
+.wakeSky{position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 43%,var(--halo),transparent 99%),radial-gradient(90% 74% at 100% 88%,var(--haze),transparent),var(--base)}
+.wakeSky:after{content:'';position:absolute;inset:-12%;background:linear-gradient(121deg,transparent 24%,#fff3 40%,transparent 55%);animation:air 2.1s ease-out both}
+[data-sky='2'] .wakeSky:before,[data-sky='6'] .wakeSky:before,[data-sky='5'] .wakeSky:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 44% 16% at 1% 28%,#fffd,transparent),radial-gradient(ellipse 55% 21% at 96% 59%,#fffc,transparent)}
+[data-sky='7'] .wakeSky:after,[data-sky='4'] .wakeSky:after{background:radial-gradient(circle at 28% 30%,#dddfff33,transparent 28%)}
+.wakeScene,.flyStar,.wakeOrbit,.wakeDust{width:var(--diam);height:var(--diam);position:absolute;left:50%;top:var(--cy);margin:calc(var(--diam) / -2)}
+.flyStar,.wakeOrbit,.wakeDust{top:50%}
+.flyStar{animation:lift 1.18s cubic-bezier(.21,.8,.3,1) backwards;filter:drop-shadow(0 12px 15px #17341b14)}
+.flyStar>div{background:url(faces.webp) 0 0/200% 200% no-repeat;position:absolute;inset:0}
+.flyStar .lastFace{opacity:0}
+.leftWing{clip-path:polygon(0 0,49% 0,44% 36%,40% 44%,24% 44%,23% 50%,30% 60%,26% 68%,0 72%);transform-origin:36% 51%;animation:flapL 1.02s ease-in-out .14s 1}
+.rightWing{clip-path:polygon(63% 0,100% 0,100% 85%,70% 72%,67% 61%,78% 52%,76% 46%,63% 44%);transform-origin:65% 51%;animation:flapR 1.02s ease-in-out .14s 1}
+.coreStar{clip-path:polygon(42% 27%,62% 26%,64% 42%,78% 44%,80% 53%,69% 62%,76% 70%,87% 75%,87% 94%,19% 94%,27% 61%,21% 49%,22% 42%,41% 41%)}
+.coreStar i{position:absolute;left:33.45%;top:48.05%;width:11.7%;height:13%;background:linear-gradient(160deg,#b4e64b,#a0db27 65%,#9bdc25);border-radius:31% 48% 48% 48%;box-shadow:0 0 3px #a2dd29;animation:wakeLid 1.66s linear both}
+.coreStar i+i{left:54.75%;top:49.55%;background:linear-gradient(155deg,#afe33e,#95d52b)}
+.coreStar i:after{content:'';position:absolute;left:20%;width:61%;height:30%;top:27%;border-bottom:calc(var(--diam) * .009) solid #28312b;border-radius:50%;transform:rotate(6deg)}
+.sleepy .coreStar i{animation-name:sleepLid}
+.happy .coreStar i+i{animation-name:wink}
+.wakeOrbit{animation:arrival 1s .22s both}
+.wakeOrbit i{position:absolute;inset:24% -19%;border:1px solid #ffffffad;border-radius:50%;transform:rotate(-19deg);box-shadow:0 .6px .8px #6d889c44}
+.wakeOrbit i+i{inset:16% -9%;transform:rotate(21deg);opacity:.56}
+.wakeOrbit i:last-child{inset:12%;transform:rotate(46deg);border-style:dotted;opacity:.48}
+.weekHalo .wakeOrbit i:last-child,.party .wakeOrbit i:last-child{inset:4%;border:1px solid #fffde4;box-shadow:0 0 15px #fff7bc,inset 0 0 8px #fff7bc;opacity:.9}
+.wakeOrbit i:before{content:'';position:absolute;width:8px;height:8px;border-radius:100%;background:white;left:49%;top:-4px;box-shadow:0 0 9px white}
+.wakeDust{transform:scale(1.13)}
+.wakeDust i{position:absolute;width:var(--s);height:var(--s);background:var(--shine);animation:shimmer 1.44s var(--d) ease-out both}
+.twinkle{clip-path:polygon(50% 0,60% 37%,100% 50%,61% 60%,50% 100%,39% 61%,0 50%,39% 39%)}
+.wakeDust .bubble{border:1px solid white;border-radius:50%;background:transparent;box-shadow:inset 2px 2px 4px #fffc,0 0 4px #fff5}
+.wakeDust .petal{border-radius:70% 0 70% 10%;background:#fff6fb;rotate:var(--angle)}
+.wakeDust .ribbon{background:#f9b0c5;rotate:var(--angle);height:calc(1.9 * var(--s));width:calc(.48 * var(--s));border-radius:2px}
+.wakeDust .ribbon:nth-child(2n){background:#ffe09c}
+.wakeWords{position:absolute;left:5%;right:5%;text-align:center;top:calc(var(--cy) + var(--diam) * .49);animation:letterIn .42s .86s both;overflow-wrap:anywhere}
+.wordmark{font:italic 750 clamp(32px,7vw,53px)/1.15 Arial,sans-serif;letter-spacing:-.065em}
+.wakeLine{font:550 clamp(16px,3.7vw,21px)/1.48 -apple-system,"Apple SD Gothic Neo",sans-serif;margin:10px auto 0;max-width:26em;letter-spacing:.04em}
+.wakeNote{font-size:14px;letter-spacing:.04em;margin:5px auto 0;max-width:28em;opacity:.8}
+.party .wakeNote{letter-spacing:.22em;font-size:11px}
+.wakeSkip{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));width:100%;text-align:center;opacity:.65;font-size:12px;letter-spacing:.08em}
+#welcome.speed * ,#welcome.still *{animation:none!important}
+.speed .coreStar i,.still .coreStar i,.speed .wakeDust,.speed .wakeSkip{display:none}
+.speed .wakeWords{opacity:.93}
+@keyframes lift{0%{opacity:0;transform:translateY(20%) scale(.84) rotate(-8deg)}24%{opacity:0}70%{opacity:1;transform:translateY(-3.5%) scale(1.02) rotate(2deg)}100%{transform:none}}
+@keyframes flapL{0%,100%{transform:none}55%{transform:rotate(7deg)}}
+@keyframes flapR{0%,100%{transform:none}55%{transform:rotate(-7deg)}}
+@keyframes wakeLid{0%,37%,69%,74%{opacity:1}47%,67%,76%,100%{opacity:0}}
+@keyframes sleepLid{0%,52%,76%,100%{opacity:1}58%,70%{opacity:0}}
+@keyframes wink{0%,37%,70%,95%{opacity:1}46%,66%,100%{opacity:0}}
+@keyframes shimmer{0%{opacity:0;transform:translateY(22px) scale(.2)}60%{opacity:1}100%{opacity:.8;transform:translateY(-6px) scale(1)}}
+@keyframes letterIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes arrival{from{opacity:0;transform:rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes air{from{transform:translateX(-21%)}to{transform:translateX(12%)}}
+@media(max-height:540px) and (orientation:landscape){
+ #welcome{--diam:min(55vh,38vw);--cy:48%}
+ .wakeScene{left:28%}.wakeWords{left:52%;right:6%;top:50%;translate:0 -50%}.wordmark{font-size:clamp(24px,5vw,44px)}.wakeLine{margin-top:6px;font-size:16px}.wakeSkip{bottom:max(9px,env(safe-area-inset-bottom))}
+}
+:root body .personalTitle .nameLink{font:inherit;letter-spacing:inherit;line-height:1.25;display:block;max-width:100%;padding:0;min-height:0;text-align:left;overflow-wrap:anywhere;word-break:normal;white-space:normal;background:transparent;border:0;box-shadow:none;color:inherit}
+:root .hero.landing .personalTitle{width:90%;text-wrap:balance;overflow-wrap:anywhere}
+:root .hero.landing .personalTitle.medium{font-size:clamp(24px,4.9vw,44px)}
+:root .hero.landing .personalTitle.lengthy{font-size:clamp(20px,4vw,34px);letter-spacing:-.025em}
+.profile9{padding-bottom:24px}
+.profile9 .heading .mini{min-height:42px;padding:8px 16px}
+.profile9 h2{margin:0}
+.profile9 h3{margin:18px 0 12px}
+.profile9 h3:first-child{margin-top:0}
+.profile9 h3 span,.profile9 label:not(.toggle){font-size:14px;font-weight:550}
+.profile9 label:not(.toggle){display:block;margin:15px 0 6px}
+.profile9 label input:not([type=checkbox]),.profile9 select{width:100%;margin:6px 0 0;display:block;min-height:48px;min-width:0;font-size:16px}
+.profile9 .date9{display:flex;margin:10px 0}
+.profile9 .date9 select{flex:1;margin:0}
+.profile9 .date9 button{flex-shrink:0}
+.profile9 small{display:block;line-height:1.65}
+#profileStatus{color:var(--ink);margin-top:12px}
+.greetingExample{display:grid;grid-template-columns:minmax(0,1fr) 25%;align-items:center;gap:10px;overflow-wrap:anywhere;background:linear-gradient(120deg,var(--panel),color-mix(in srgb,var(--light) 43%,var(--panel)));margin:16px 0;border-radius:22px;border:1px solid var(--rule);padding:20px}
+.greetingExample .face{width:100%}
+.greetingExample h2{margin:4px 0;font-size:clamp(21px,5.4vw,32px)}
+@media(max-width:740px){:root .hero.landing .personalTitle.medium{font-size:clamp(23px,6.7vw,36px)}:root .hero.landing .personalTitle.lengthy{font-size:clamp(18px,5.2vw,28px)}}
+
+.waking .landing #sticker .face{animation:none!important}
+.waking main,.waking header{pointer-events:none}
+.wakeScene,.wakeWords,.wakeSkip{pointer-events:none}
+@media(max-height:640px) and (orientation:portrait){#welcome{--cy:37%}.wakeLine{font-size:15px;margin:6px auto}.wakeNote{font-size:13px}.wakeWords{top:calc(var(--cy) + var(--diam) * .45)}}
+.homegrid .weekName{overflow-wrap:anywhere;max-width:62%}
+
+.wakeSkip{opacity:1;font-size:14px;font-weight:600}
