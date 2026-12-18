@@ -5,3 +5,5 @@ const files=["style.css","welcome.css","wish.css","mart.css","friends.css","club
 const exe=process.argv[2]||'esbuild'
 execFileSync(exe,['app.js','--bundle','--format=esm','--target=es2022','--charset=utf8','--minify-whitespace','--keep-names','--outfile=course.js'],{stdio:'inherit'})
 fs.writeFileSync('course.css',files.map(f=>fs.readFileSync(f,'utf8')).join('\n'))
+
+await import('./pack.mjs')
