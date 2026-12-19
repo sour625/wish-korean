@@ -1,0 +1,6 @@
+拼读实验室与韩文字母表的站内发音
+
+音频由 MeloTTS Korean 合成，用于单独音节和六个示例词的发音示范，不是真人录音。
+以现代韩语单独音节的七种韵尾和无韵尾组合为基础，共用同音音频。词中连读和音变需结合上下文学习。
+模型来源 https://huggingface.co/myshell-ai/MeloTTS-Korean
+ONNX 转换 https://huggingface.co/gnyong/melotts-kr-onnx
